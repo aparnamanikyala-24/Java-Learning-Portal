@@ -1,0 +1,1724 @@
+{
+  "topics": [
+    {
+      "key": "basics",
+      "title": "1. Java Basics, Variables & Operators",
+      "level": "BASIC",
+      "description": "Primitive types, type casting, bitwise & arithmetic operators, increment/decrement traps."
+    },
+    {
+      "key": "control",
+      "title": "2. Control Flow & Loops",
+      "level": "BASIC",
+      "description": "if-else, switch expressions, for/while/do-while loops, break/continue labels."
+    },
+    {
+      "key": "arrays",
+      "title": "3. Arrays & Strings",
+      "level": "BASIC",
+      "description": "1D/2D arrays, String pool immutability, StringBuilder, StringBuffer, common algorithms."
+    },
+    {
+      "key": "oop",
+      "title": "4. Object-Oriented Programming (OOP)",
+      "level": "INTERMEDIATE",
+      "description": "Classes, constructors, inheritance, method overloading vs overriding, polymorphism, static/final."
+    },
+    {
+      "key": "abstraction",
+      "title": "5. Abstraction, Interfaces & Packages",
+      "level": "INTERMEDIATE",
+      "description": "Abstract classes, functional interfaces, default/static interface methods, access modifiers."
+    },
+    {
+      "key": "exceptions",
+      "title": "6. Exception Handling & File I/O",
+      "level": "INTERMEDIATE",
+      "description": "Checked vs unchecked exceptions, try-with-resources, custom exceptions, serialization."
+    },
+    {
+      "key": "collections",
+      "title": "7. Java Collections Framework",
+      "level": "INTERMEDIATE",
+      "description": "ArrayList, LinkedList, HashSet, TreeSet, HashMap internals, Comparable vs Comparator."
+    },
+    {
+      "key": "streams",
+      "title": "8. Java 8+ Lambdas, Streams & Optional",
+      "level": "ADVANCED",
+      "description": "Functional interfaces, Stream pipelines (map, filter, reduce, collect), Optional best practices."
+    },
+    {
+      "key": "threads",
+      "title": "9. Multithreading & Concurrency",
+      "level": "ADVANCED",
+      "description": "Thread lifecycle, Runnable/Callable, synchronized, volatile, ExecutorService, CompletableFuture."
+    },
+    {
+      "key": "jvm",
+      "title": "10. JVM Internals, Memory & Spring Core Concepts",
+      "level": "ADVANCED",
+      "description": "Heap vs Stack, Garbage Collection, ClassLoaders, Immutability, Dependency Injection basics."
+    }
+  ],
+  "puzzles": {
+    "basics": [
+      [
+        "Predict the output of post & pre-increment:",
+        "int a = 5;\nint b = a++ + ++a;\nSystem.out.println(b);",
+        "12",
+        "a++ returns 5 (a becomes 6), ++a increments a to 7 and returns 7. 5 + 7 = 12."
+      ],
+      [
+        "What does integer division + promotion output?",
+        "System.out.println(5 / 2 + 5 / 2.0);",
+        "4.5",
+        "5 / 2 is integer division (2), while 5 / 2.0 is double division (2.5). 2 + 2.5 = 4.5."
+      ],
+      [
+        "What gets printed when adding chars and Strings?",
+        "System.out.println('A' + 'B' + \"C\");",
+        "131C",
+        "'A' (65) + 'B' (66) evaluates as int addition first (131), then concatenates \"C\"."
+      ],
+      [
+        "Predict the output with String before chars:",
+        "System.out.println(\"C\" + 'A' + 'B');",
+        "CAB",
+        "Once a String appears on the left, all subsequent + operators perform String concatenation."
+      ],
+      [
+        "What is the value of x after compound assignment?",
+        "byte x = 127;\nx += 1;\nSystem.out.println(x);",
+        "-128",
+        "Compound assignment (+=) performs an implicit cast to byte, overflowing 127 to -128."
+      ],
+      [
+        "Predict the short-circuit logical output:",
+        "int x = 10;\nboolean res = (x > 5) || (++x > 10);\nSystem.out.println(x);",
+        "10",
+        "Because (x > 5) is true, || short-circuits and never executes ++x."
+      ],
+      [
+        "What does the ternary operator evaluate to?",
+        "int a = 10, b = 20;\nint max = (a > b) ? a++ : ++b;\nSystem.out.println(max);",
+        "21",
+        "a > b is false, so ++b runs, incrementing b to 21 and returning 21."
+      ],
+      [
+        "Predict the bitwise XOR swap result:",
+        "int x = 4, y = 7;\nx ^= y ^= x ^= y;\nSystem.out.println(x + \" \" + y);",
+        "7 4",
+        "Chained XOR swaps the values of x and y without a temporary variable."
+      ],
+      [
+        "What is printed for octal literal 010?",
+        "int num = 010;\nSystem.out.println(num);",
+        "8",
+        "A leading zero in Java denotes an octal (base-8) integer literal. 1*8 + 0 = 8."
+      ],
+      [
+        "Predict the output of this assignment trap:",
+        "int x = 5;\nx = x++;\nSystem.out.println(x);",
+        "5",
+        "x++ evaluates to 5 before incrementing x, and the assignment overwrites x back to 5."
+      ]
+    ],
+    "control": [
+      [
+        "How many times does 'Hi' print?",
+        "for (int i = 0; i < 5; i++) {\n    if (i == 3) break;\n    System.out.print(\"Hi \");\n}",
+        "Hi Hi Hi",
+        "Prints for i = 0, 1, 2, then breaks when i == 3."
+      ],
+      [
+        "Predict the switch fall-through output:",
+        "int x = 2;\nswitch (x) {\n    case 1: System.out.print(\"A\");\n    case 2: System.out.print(\"B\");\n    case 3: System.out.print(\"C\"); break;\n    default: System.out.print(\"D\");\n}",
+        "BC",
+        "Matches case 2, prints B, falls through into case 3, prints C, and hits break."
+      ],
+      [
+        "What does this do-while loop output?",
+        "int i = 10;\ndo {\n    System.out.print(i);\n} while (i < 5);",
+        "10",
+        "A do-while loop always executes its body at least once before checking the condition."
+      ],
+      [
+        "Predict the labeled break output:",
+        "outer:\nfor (int i = 1; i <= 2; i++) {\n    for (int j = 1; j <= 3; j++) {\n        if (j == 2) break outer;\n        System.out.print(i + \"-\" + j);\n    }\n}",
+        "1-1",
+        "When i=1, j=1 prints '1-1'. At j=2, 'break outer' exits both loops immediately."
+      ],
+      [
+        "What is the final sum?",
+        "int sum = 0;\nfor (int i = 1; i <= 5; i++) {\n    if (i % 2 == 0) continue;\n    sum += i;\n}\nSystem.out.println(sum);",
+        "9",
+        "Skips even numbers (2, 4) and sums odd numbers: 1 + 3 + 5 = 9."
+      ],
+      [
+        "Predict the dangling-else output:",
+        "int a = 5, b = 10;\nif (a > 10)\n    if (b > 5)\n        System.out.println(\"One\");\nelse\n    System.out.println(\"Two\");",
+        "Nothing",
+        "The else binds to the nearest inner if (b > 5). Since outer if (a > 10) is false, nothing prints."
+      ],
+      [
+        "What does this while condition print?",
+        "int x = 3;\nwhile (x-- > 0) {\n    System.out.print(x);\n}",
+        "210",
+        "Checks 3>0 (prints 2), 2>0 (prints 1), 1>0 (prints 0), then 0>0 is false."
+      ],
+      [
+        "Predict the enhanced for-loop output:",
+        "int[] arr = {1, 2, 3};\nfor (int n : arr) {\n    n = n * 10;\n}\nSystem.out.println(arr[1]);",
+        "2",
+        "Enhanced for-loop variable 'n' is a copy of the array element; modifying 'n' does not mutate the array."
+      ],
+      [
+        "What is printed by this empty for-loop?",
+        "int i;\nfor (i = 0; i < 4; i++);\nSystem.out.println(i);",
+        "4",
+        "The semicolon terminates the loop body; i increments until i < 4 is false (i = 4)."
+      ],
+      [
+        "Predict the boolean assignment trap:",
+        "boolean flag = false;\nif (flag = true) {\n    System.out.println(\"YES\");\n} else {\n    System.out.println(\"NO\");\n}",
+        "YES",
+        "Single '=' assigns true to flag and evaluates to true inside the if condition."
+      ]
+    ],
+    "arrays": [
+      [
+        "Predict String pool reference equality:",
+        "String s1 = \"Java\";\nString s2 = \"Java\";\nSystem.out.println(s1 == s2);",
+        "true",
+        "Both string literals point to the exact same object in the String Constant Pool."
+      ],
+      [
+        "Predict new String() reference equality:",
+        "String s1 = \"Java\";\nString s2 = new String(\"Java\");\nSystem.out.println(s1 == s2);",
+        "false",
+        "'new String()' creates a separate object on the heap, so == compares different memory addresses."
+      ],
+      [
+        "What does String immutability output here?",
+        "String s = \"Code\";\ns.concat(\"Quest\");\nSystem.out.println(s);",
+        "Code",
+        "Strings are immutable; concat() returns a new String that wasn't assigned back to 's'."
+      ],
+      [
+        "Predict StringBuilder mutation output:",
+        "StringBuilder sb = new StringBuilder(\"Code\");\nsb.append(\"Quest\");\nSystem.out.println(sb);",
+        "CodeQuest",
+        "StringBuilder is mutable and modifies its internal character buffer in place."
+      ],
+      [
+        "What is printed for default int array element?",
+        "int[] nums = new int[4];\nSystem.out.println(nums[2]);",
+        "0",
+        "Numeric primitive arrays in Java are automatically initialized to 0."
+      ],
+      [
+        "Predict array reference aliasing:",
+        "int[] a = {10, 20};\nint[] b = a;\nb[0] = 99;\nSystem.out.println(a[0]);",
+        "99",
+        "Both 'a' and 'b' point to the same array object in heap memory."
+      ],
+      [
+        "What does substring(1, 4) return?",
+        "String s = \"CodeQuest\";\nSystem.out.println(s.substring(1, 4));",
+        "ode",
+        "substring(beginIndex, endIndex) includes index 1 ('o') up to index 3 ('e'), excluding 4."
+      ],
+      [
+        "Predict StringBuilder reverse + delete:",
+        "StringBuilder sb = new StringBuilder(\"ABCDE\");\nsb.reverse().delete(1, 3);\nSystem.out.println(sb);",
+        "EBA",
+        "reverse() gives \"EDCBA\". delete(1, 3) removes indices 1 and 2 ('D', 'C'), leaving \"EBA\"."
+      ],
+      [
+        "What is the length of a jagged 2D array row?",
+        "int[][] grid = {{1, 2}, {3, 4, 5}};\nSystem.out.println(grid[1].length);",
+        "3",
+        "grid[1] refers to the second row {3, 4, 5}, which has length 3."
+      ],
+      [
+        "Predict intern() behavior:",
+        "String s1 = new String(\"Hi\").intern();\nString s2 = \"Hi\";\nSystem.out.println(s1 == s2);",
+        "true",
+        "intern() returns the canonical reference from the String Pool, matching s2."
+      ]
+    ],
+    "oop": [
+      [
+        "Predict runtime polymorphism output:",
+        "class A { void show() { System.out.print(\"A\"); } }\nclass B extends A { void show() { System.out.print(\"B\"); } }\nA obj = new B();\nobj.show();",
+        "B",
+        "Method calls are resolved at runtime based on the actual object type (B), not the reference type (A)."
+      ],
+      [
+        "Predict field hiding (variables are NOT polymorphic):",
+        "class A { int x = 10; }\nclass B extends A { int x = 20; }\nA obj = new B();\nSystem.out.println(obj.x);",
+        "10",
+        "Instance variables are resolved at compile time using the reference type (A), unlike overridden methods."
+      ],
+      [
+        "Predict static method hiding output:",
+        "class A { static void say() { System.out.print(\"A\"); } }\nclass B extends A { static void say() { System.out.print(\"B\"); } }\nA obj = new B();\nobj.say();",
+        "A",
+        "Static methods are bound at compile time to the reference class (A), not overridden at runtime."
+      ],
+      [
+        "Predict constructor chaining order:",
+        "class Parent { Parent() { System.out.print(\"P \"); } }\nclass Child extends Parent { Child() { System.out.print(\"C\"); } }\nnew Child();",
+        "P C",
+        "The superclass constructor always executes first via implicit super() before the subclass constructor."
+      ],
+      [
+        "Predict static block vs constructor order:",
+        "class Demo {\n    static { System.out.print(\"S \"); }\n    Demo() { System.out.print(\"C\"); }\n}\nnew Demo();",
+        "S C",
+        "Static initializer blocks execute once when the class loads, before any constructor runs."
+      ],
+      [
+        "What does method overloading pick for null?",
+        "void test(Object o) { System.out.print(\"Obj\"); }\nvoid test(String s) { System.out.print(\"Str\"); }\ntest(null);",
+        "Str",
+        "Java chooses the most specific subtype in the inheritance hierarchy (String is more specific than Object)."
+      ],
+      [
+        "Predict autoboxing overload resolution:",
+        "void calc(int x) { System.out.print(\"int\"); }\nvoid calc(Integer x) { System.out.print(\"Integer\"); }\ncalc(5);",
+        "int",
+        "Exact primitive match (int) takes priority over autoboxing (Integer)."
+      ],
+      [
+        "What does instanceof return for null?",
+        "String s = null;\nSystem.out.println(s instanceof String);",
+        "false",
+        "In Java, 'null instanceof AnyType' always safely evaluates to false without throwing NullPointerException."
+      ],
+      [
+        "Predict static counter across 3 instances:",
+        "class Box {\n    static int count = 0;\n    Box() { count++; }\n}\nnew Box(); new Box(); new Box();\nSystem.out.println(Box.count);",
+        "3",
+        "Static fields are shared across all instances of the class."
+      ],
+      [
+        "Predict init block order:",
+        "class T {\n    { System.out.print(\"I \"); }\n    T() { System.out.print(\"C\"); }\n}\nnew T();",
+        "I C",
+        "Instance initializer blocks run right after super() and before the constructor body."
+      ]
+    ],
+    "abstraction": [
+      [
+        "Predict default interface method output:",
+        "interface Greet { default void hi() { System.out.print(\"Hi\"); } }\nclass Bot implements Greet {}\nnew Bot().hi();",
+        "Hi",
+        "Classes implementing an interface inherit its default methods without needing to override them."
+      ],
+      [
+        "What is the implicit modifier of interface fields?",
+        "interface Config { int MAX = 50; }\nSystem.out.println(Config.MAX);",
+        "50",
+        "All variables in an interface are implicitly public, static, and final."
+      ],
+      [
+        "Predict anonymous inner class output:",
+        "Runnable r = new Runnable() {\n    public void run() { System.out.print(\"Run\"); }\n};\nr.run();",
+        "Run",
+        "Calling r.run() directly executes the overridden run() method synchronously."
+      ],
+      [
+        "Predict abstract class constructor execution:",
+        "abstract class Base { Base() { System.out.print(\"Base \"); } }\nclass Sub extends Base { Sub() { System.out.print(\"Sub\"); } }\nnew Sub();",
+        "Base Sub",
+        "Abstract classes can have constructors, which execute when a concrete subclass is instantiated."
+      ],
+      [
+        "What happens with static interface method call?",
+        "interface Util { static int add(int a, int b) { return a + b; } }\nSystem.out.println(Util.add(3, 4));",
+        "7",
+        "Static methods in interfaces must be invoked using the interface name."
+      ],
+      [
+        "Predict functional interface lambda output:",
+        "java.util.function.Function<Integer, Integer> sq = x -> x * x;\nSystem.out.println(sq.apply(6));",
+        "36",
+        "Function<T,R> takes 6 and returns 6 * 6 = 36."
+      ],
+      [
+        "Predict Predicate chaining result:",
+        "java.util.function.Predicate<Integer> p = n -> n > 5;\nSystem.out.println(p.negate().test(8));",
+        "false",
+        "p.test(8) is true, so p.negate().test(8) inverts it to false."
+      ],
+      [
+        "Predict diamond default method resolution:",
+        "interface A { default String msg() { return \"A\"; } }\ninterface B extends A { default String msg() { return \"B\"; } }\nclass C implements A, B {}\nSystem.out.println(new C().msg());",
+        "B",
+        "The most specific sub-interface (B extends A) wins automatically."
+      ],
+      [
+        "What does Supplier<String> return?",
+        "java.util.function.Supplier<String> sup = () -> \"Java17\";\nSystem.out.println(sup.get());",
+        "Java17",
+        "Supplier takes no arguments and produces a result via get()."
+      ],
+      [
+        "Predict Consumer andThen order:",
+        "java.util.function.Consumer<String> c1 = s -> System.out.print(s + \"1 \");\njava.util.function.Consumer<String> c2 = s -> System.out.print(s + \"2\");\nc1.andThen(c2).accept(\"A\");",
+        "A1 A2",
+        "andThen runs c1 first ('A1 ') followed by c2 ('A2')."
+      ]
+    ],
+    "exceptions": [
+      [
+        "Predict try-catch-finally return override trap:",
+        "static int test() {\n    try { return 1; }\n    finally { return 2; }\n}\nSystem.out.println(test());",
+        "2",
+        "A return statement inside a finally block overrides any return value from the try block."
+      ],
+      [
+        "Does finally run when exception is caught?",
+        "try {\n    int x = 10 / 0;\n} catch (ArithmeticException e) {\n    System.out.print(\"Catch \");\n} finally {\n    System.out.print(\"Finally\");\n}",
+        "Catch Finally",
+        "The catch block handles ArithmeticException, and finally always runs afterward."
+      ],
+      [
+        "Predict variable modification inside finally:",
+        "static int val() {\n    int x = 10;\n    try { return x; }\n    finally { x = 20; }\n}\nSystem.out.println(val());",
+        "10",
+        "The return value (10) is saved before finally executes; reassigning local 'x' does not change the saved return value."
+      ],
+      [
+        "What exception type is thrown by null.length()?",
+        "String s = null;\ntry { System.out.print(s.length()); }\ncatch (RuntimeException e) { System.out.print(e.getClass().getSimpleName()); }",
+        "NullPointerException",
+        "Invoking a method on a null reference throws NullPointerException."
+      ],
+      [
+        "Predict ArrayIndexOutOfBounds catch:",
+        "int[] a = {1, 2};\ntry { System.out.print(a[5]); }\ncatch (IndexOutOfBoundsException e) { System.out.print(\"Caught\"); }",
+        "Caught",
+        "ArrayIndexOutOfBoundsException is a subclass of IndexOutOfBoundsException, so it is caught."
+      ],
+      [
+        "What order do try-with-resources close in?",
+        "class R implements AutoCloseable {\n    String n; R(String n){this.n=n;}\n    public void close(){System.out.print(n);}\n}\ntry (R r1 = new R(\"1\"); R r2 = new R(\"2\")) {}",
+        "21",
+        "Resources declared in try-with-resources are closed in reverse order of creation (LIFO)."
+      ],
+      [
+        "Predict NumberFormatException handling:",
+        "try {\n    Integer.parseInt(\"12a\");\n} catch (IllegalArgumentException e) {\n    System.out.print(\"Invalid\");\n}",
+        "Invalid",
+        "NumberFormatException extends IllegalArgumentException, so the catch block executes."
+      ],
+      [
+        "What happens when System.exit(0) is in try?",
+        "try {\n    System.out.print(\"Try\");\n    System.exit(0);\n} finally {\n    System.out.print(\"Finally\");\n}",
+        "Try",
+        "System.exit(0) terminates the JVM immediately; finally is one of the rare cases that won't run."
+      ],
+      [
+        "Predict multi-catch output:",
+        "try {\n    int[] arr = new int[2];\n    arr[3] = 10;\n} catch (ArithmeticException | ArrayIndexOutOfBoundsException e) {\n    System.out.print(\"MultiCaught\");\n}",
+        "MultiCaught",
+        "Java 7+ multi-catch handles both exception types in a single block."
+      ],
+      [
+        "Predict StringIndexOutOfBoundsException:",
+        "try {\n    \"Java\".charAt(4);\n} catch (Exception e) {\n    System.out.print(e.getClass().getSimpleName());\n}",
+        "StringIndexOutOfBoundsException",
+        "Valid indices for \"Java\" are 0..3; index 4 throws StringIndexOutOfBoundsException."
+      ]
+    ],
+    "collections": [
+      [
+        "Predict HashSet size with duplicate Strings:",
+        "Set<String> set = new HashSet<>();\nset.add(new String(\"Java\"));\nset.add(\"Java\");\nSystem.out.println(set.size());",
+        "1",
+        "String overrides equals() and hashCode(), so HashSet treats both objects as identical."
+      ],
+      [
+        "Predict HashMap put() return value:",
+        "Map<String, Integer> map = new HashMap<>();\nmap.put(\"A\", 10);\nSystem.out.println(map.put(\"A\", 20));",
+        "10",
+        "HashMap.put() returns the PREVIOUS value associated with the key (10), or null if none existed."
+      ],
+      [
+        "What does TreeSet print for unsorted insertions?",
+        "Set<Integer> ts = new TreeSet<>(List.of(30, 10, 20, 10));\nSystem.out.println(ts);",
+        "[10, 20, 30]",
+        "TreeSet removes duplicates and stores elements in natural ascending sorted order."
+      ],
+      [
+        "Predict ArrayList remove(int) vs remove(Object):",
+        "List<Integer> list = new ArrayList<>(List.of(10, 20, 30));\nlist.remove(1);\nSystem.out.println(list);",
+        "[10, 30]",
+        "Passing primitive int 1 calls remove(int index), removing index 1 (value 20)."
+      ],
+      [
+        "Predict ArrayList remove(Integer.valueOf(1)):",
+        "List<Integer> list = new ArrayList<>(List.of(1, 2, 3));\nlist.remove(Integer.valueOf(1));\nSystem.out.println(list);",
+        "[2, 3]",
+        "Passing an Integer object calls remove(Object), removing the element 1."
+      ],
+      [
+        "What does ArrayDeque poll() return on empty queue?",
+        "Queue<String> q = new ArrayDeque<>();\nSystem.out.println(q.poll());",
+        "null",
+        "Unlike remove() which throws NoSuchElementException, poll() safely returns null when empty."
+      ],
+      [
+        "Predict HashMap getOrDefault output:",
+        "Map<String, Integer> m = Map.of(\"X\", 5);\nSystem.out.println(m.getOrDefault(\"Y\", 99));",
+        "99",
+        "Key \"Y\" is absent, so getOrDefault returns the fallback value 99."
+      ],
+      [
+        "Predict PriorityQueue peek() element:",
+        "PriorityQueue<Integer> pq = new PriorityQueue<>(List.of(40, 15, 25));\nSystem.out.println(pq.peek());",
+        "15",
+        "Java's PriorityQueue is a min-heap by default, so the smallest element (15) is at the head."
+      ],
+      [
+        "Predict LinkedHashMap iteration order:",
+        "Map<String, Integer> m = new LinkedHashMap<>();\nm.put(\"B\", 2); m.put(\"A\", 1);\nSystem.out.println(m.keySet());",
+        "[B, A]",
+        "LinkedHashMap preserves insertion order."
+      ],
+      [
+        "Predict Collections.frequency output:",
+        "List<String> items = List.of(\"a\", \"b\", \"a\", \"c\", \"a\");\nSystem.out.println(Collections.frequency(items, \"a\"));",
+        "3",
+        "Collections.frequency counts occurrences of \"a\", which appears 3 times."
+      ]
+    ],
+    "streams": [
+      [
+        "Predict Stream filter + count output:",
+        "long c = List.of(1, 2, 3, 4, 5, 6).stream()\n    .filter(n -> n % 2 == 0)\n    .count();\nSystem.out.println(c);",
+        "3",
+        "Filters even numbers (2, 4, 6) and counts them -> 3."
+      ],
+      [
+        "Predict Stream map + reduce sum:",
+        "int sum = List.of(1, 2, 3).stream()\n    .map(x -> x * 2)\n    .reduce(0, Integer::sum);\nSystem.out.println(sum);",
+        "12",
+        "Doubles elements to [2, 4, 6] and sums them: 2 + 4 + 6 = 12."
+      ],
+      [
+        "Predict Optional.orElse behavior when present:",
+        "Optional<String> opt = Optional.of(\"Java\");\nSystem.out.println(opt.orElse(\"Default\"));",
+        "Java",
+        "Since Optional contains \"Java\", orElse returns \"Java\"."
+      ],
+      [
+        "Predict Optional.empty().orElseGet():",
+        "Optional<String> opt = Optional.empty();\nSystem.out.println(opt.orElseGet(() -> \"Fallback\"));",
+        "Fallback",
+        "Because opt is empty, the supplier is invoked and returns \"Fallback\"."
+      ],
+      [
+        "What does findFirst() return on sorted stream?",
+        "Optional<Integer> first = List.of(9, 3, 7, 1).stream()\n    .sorted()\n    .findFirst();\nSystem.out.println(first.get());",
+        "1",
+        "sorted() orders elements to [1, 3, 7, 9], so findFirst() returns 1."
+      ],
+      [
+        "Predict distinct() + joining() output:",
+        "String res = List.of(\"a\", \"b\", \"a\").stream()\n    .distinct()\n    .collect(java.util.stream.Collectors.joining(\"-\"));\nSystem.out.println(res);",
+        "a-b",
+        "distinct() keeps [\"a\", \"b\"] and joining(\"-\") produces \"a-b\"."
+      ],
+      [
+        "Predict anyMatch short-circuit output:",
+        "boolean hasEven = List.of(1, 3, 4, 7).stream()\n    .anyMatch(n -> n % 2 == 0);\nSystem.out.println(hasEven);",
+        "true",
+        "4 is even, so anyMatch immediately returns true."
+      ],
+      [
+        "Predict skip() and limit() combination:",
+        "List<Integer> res = List.of(10, 20, 30, 40, 50).stream()\n    .skip(2)\n    .limit(2)\n    .toList();\nSystem.out.println(res);",
+        "[30, 40]",
+        "skip(2) drops 10 and 20; limit(2) takes the next two elements: [30, 40]."
+      ],
+      [
+        "Predict flatMap flattening size:",
+        "long count = List.of(List.of(1, 2), List.of(3, 4, 5)).stream()\n    .flatMap(List::stream)\n    .count();\nSystem.out.println(count);",
+        "5",
+        "flatMap flattens nested lists into a single stream of 5 elements."
+      ],
+      [
+        "Predict Collectors.groupingBy map size:",
+        "var map = List.of(\"cat\", \"dog\", \"lion\", \"tiger\").stream()\n    .collect(java.util.stream.Collectors.groupingBy(String::length));\nSystem.out.println(map.size());",
+        "3",
+        "String lengths are 3 (cat, dog), 4 (lion), and 5 (tiger) -> 3 distinct groups."
+      ]
+    ],
+    "threads": [
+      [
+        "What does calling t.run() instead of t.start() do?",
+        "Thread t = new Thread(() -> System.out.print(Thread.currentThread().getName()));\nt.run();",
+        "main",
+        "Calling run() directly executes on the current 'main' thread instead of spawning a new thread."
+      ],
+      [
+        "Predict AtomicInteger incrementAndGet output:",
+        "java.util.concurrent.atomic.AtomicInteger ai = new java.util.concurrent.atomic.AtomicInteger(10);\nSystem.out.println(ai.incrementAndGet());",
+        "11",
+        "incrementAndGet() atomically adds 1 and returns the updated value (11)."
+      ],
+      [
+        "Predict CompletableFuture supplyAsync + join:",
+        "String res = java.util.concurrent.CompletableFuture.supplyAsync(() -> \"Async\")\n    .thenApply(s -> s + \"Done\")\n    .join();\nSystem.out.println(res);",
+        "AsyncDone",
+        "supplyAsync produces \"Async\", thenApply transforms it to \"AsyncDone\", and join() blocks for the result."
+      ],
+      [
+        "What is the default thread priority in Java?",
+        "Thread t = new Thread();\nSystem.out.println(t.getPriority());",
+        "5",
+        "Thread.NORM_PRIORITY is 5 (range is 1 MIN_PRIORITY to 10 MAX_PRIORITY)."
+      ],
+      [
+        "Predict CountDownLatch initial count after 1 countDown:",
+        "java.util.concurrent.CountDownLatch latch = new java.util.concurrent.CountDownLatch(3);\nlatch.countDown();\nSystem.out.println(latch.getCount());",
+        "2",
+        "countDown() decrements the latch count from 3 to 2."
+      ],
+      [
+        "Predict Semaphore availablePermits after acquire:",
+        "java.util.concurrent.Semaphore sem = new java.util.concurrent.Semaphore(4);\nsem.acquire();\nSystem.out.println(sem.availablePermits());",
+        "3",
+        "acquire() consumes 1 permit, leaving 3 available."
+      ],
+      [
+        "What does isDaemon() return on a new user thread?",
+        "Thread t = new Thread();\nSystem.out.println(t.isDaemon());",
+        "false",
+        "Threads created from the main thread default to user (non-daemon) threads unless setDaemon(true) is called."
+      ],
+      [
+        "Predict FutureTask get() output:",
+        "java.util.concurrent.FutureTask<Integer> ft = new java.util.concurrent.FutureTask<>(() -> 21 * 2);\nnew Thread(ft).start();\nSystem.out.println(ft.get());",
+        "42",
+        "The worker thread computes 21 * 2 = 42, and ft.get() retrieves 42."
+      ],
+      [
+        "Predict ThreadLocal isolation:",
+        "ThreadLocal<String> tl = ThreadLocal.withInitial(() -> \"Init\");\ntl.set(\"MainVal\");\nSystem.out.println(tl.get());",
+        "MainVal",
+        "ThreadLocal stores a separate variable copy per thread; main thread gets \"MainVal\"."
+      ],
+      [
+        "Predict ConcurrentHashMap putIfAbsent:",
+        "var cmap = new java.util.concurrent.ConcurrentHashMap<String, Integer>();\ncmap.put(\"K\", 1);\ncmap.putIfAbsent(\"K\", 99);\nSystem.out.println(cmap.get(\"K\"));",
+        "1",
+        "Because \"K\" is already mapped to 1, putIfAbsent leaves it unchanged."
+      ]
+    ],
+    "jvm": [
+      [
+        "Predict Integer cache equality for 127:",
+        "Integer a = 127;\nInteger b = 127;\nSystem.out.println(a == b);",
+        "true",
+        "Java caches Integer objects in the range -128 to 127, so both point to the same cached instance."
+      ],
+      [
+        "Predict Integer cache equality for 128:",
+        "Integer a = 128;\nInteger b = 128;\nSystem.out.println(a == b);",
+        "false",
+        "128 is outside the default Integer cache (-128..127), creating two distinct wrapper objects."
+      ],
+      [
+        "Predict Boolean autoboxing reference equality:",
+        "Boolean b1 = true;\nBoolean b2 = true;\nSystem.out.println(b1 == b2);",
+        "true",
+        "Boolean.TRUE and Boolean.FALSE are singleton constants cached by the JVM."
+      ],
+      [
+        "What does Class.forName(\"java.lang.String\").getSimpleName() output?",
+        "System.out.println(Class.forName(\"java.lang.String\").getSimpleName());",
+        "String",
+        "Reflection loads the Class metadata object for java.lang.String whose simple name is \"String\"."
+      ],
+      [
+        "Predict Long cache equality for 100L:",
+        "Long x = 100L;\nLong y = 100L;\nSystem.out.println(x == y);",
+        "true",
+        "Long also caches values between -128 and 127."
+      ],
+      [
+        "What does Runtime.getRuntime().availableProcessors() return type?",
+        "int cores = Runtime.getRuntime().availableProcessors();\nSystem.out.println(cores >= 1);",
+        "true",
+        "Every JVM environment has at least 1 logical processor available."
+      ],
+      [
+        "Predict String.class.getClassLoader():",
+        "System.out.println(String.class.getClassLoader());",
+        "null",
+        "Core JDK classes (java.lang.*) are loaded by the Bootstrap ClassLoader, which is represented as null in Java."
+      ],
+      [
+        "Predict WeakReference behavior before GC:",
+        "java.lang.ref.WeakReference<String> ref = new java.lang.ref.WeakReference<>(new String(\"Temp\"));\nSystem.out.println(ref.get() != null);",
+        "true",
+        "Until Garbage Collection reclaims the weakly reachable object, ref.get() returns the object."
+      ],
+      [
+        "Predict Enum ordinal value:",
+        "enum Role { USER, ADMIN, MOD }\nSystem.out.println(Role.ADMIN.ordinal());",
+        "1",
+        "Enum ordinals are zero-based: USER=0, ADMIN=1, MOD=2."
+      ],
+      [
+        "Predict Record auto-generated equals():",
+        "record Point(int x, int y) {}\nSystem.out.println(new Point(3, 4).equals(new Point(3, 4)));",
+        "true",
+        "Java 16+ records automatically generate value-based equals(), hashCode(), and toString()."
+      ]
+    ]
+  },
+  "mcqs": [
+    [
+      "basics",
+      "Which primitive type in Java uses 64 bits and stores signed integers?",
+      "int",
+      "long",
+      "double",
+      "short",
+      "long",
+      "'long' is a 64-bit signed integer; 'int' is 32-bit."
+    ],
+    [
+      "basics",
+      "What is the default value of a local variable inside a Java method?",
+      "0",
+      "null",
+      "false",
+      "No default value (compile error if uninitialized)",
+      "No default value (compile error if uninitialized)",
+      "Java requires local variables to be explicitly initialized before use."
+    ],
+    [
+      "basics",
+      "Which operator is used for unsigned right shift in Java?",
+      ">>",
+      ">>>",
+      "<<",
+      "<<<",
+      ">>>",
+      "'>>>' shifts zeros into the leftmost bits regardless of sign."
+    ],
+    [
+      "control",
+      "Which data types are valid in a Java switch statement?",
+      "double and float",
+      "int, String, and Enum",
+      "boolean and long",
+      "Object and Array",
+      "int, String, and Enum",
+      "Java switch supports byte, short, char, int, their wrappers, String, and Enums."
+    ],
+    [
+      "control",
+      "Which keyword immediately skips the current iteration of a loop?",
+      "break",
+      "return",
+      "continue",
+      "exit",
+      "continue",
+      "'continue' jumps to the next iteration of the enclosing loop."
+    ],
+    [
+      "arrays",
+      "Why are Strings immutable in Java?",
+      "To save memory via String Pool & ensure thread safety",
+      "Because String extends Integer",
+      "To allow dynamic resizing",
+      "Because char arrays cannot be modified",
+      "To save memory via String Pool & ensure thread safety",
+      "Immutability enables String Pool caching, hashcode caching, and security."
+    ],
+    [
+      "arrays",
+      "Which class is mutable AND thread-safe (synchronized)?",
+      "String",
+      "StringBuilder",
+      "StringBuffer",
+      "CharSequence",
+      "StringBuffer",
+      "StringBuffer methods are synchronized; StringBuilder is faster for single-threaded use."
+    ],
+    [
+      "oop",
+      "Which OOP concept allows a subclass to provide a specific implementation of a superclass method?",
+      "Method Overloading",
+      "Method Overriding",
+      "Encapsulation",
+      "Abstraction",
+      "Method Overriding",
+      "Method overriding achieves runtime polymorphism."
+    ],
+    [
+      "oop",
+      "Which keyword prevents a class from being subclassed?",
+      "static",
+      "abstract",
+      "final",
+      "private",
+      "final",
+      "A 'final' class (like java.lang.String) cannot be extended."
+    ],
+    [
+      "abstraction",
+      "From which Java version were default and static methods introduced in interfaces?",
+      "Java 7",
+      "Java 8",
+      "Java 11",
+      "Java 17",
+      "Java 8",
+      "Java 8 introduced default and static methods in interfaces to support lambdas and streams."
+    ],
+    [
+      "abstraction",
+      "Which annotation ensures an interface has strictly one abstract method?",
+      "@Override",
+      "@FunctionalInterface",
+      "@Deprecated",
+      "@SafeVarargs",
+      "@FunctionalInterface",
+      "@FunctionalInterface triggers a compile error if more than one abstract method exists."
+    ],
+    [
+      "exceptions",
+      "Which of these is a checked exception in Java?",
+      "NullPointerException",
+      "ArithmeticException",
+      "IOException",
+      "ArrayIndexOutOfBoundsException",
+      "IOException",
+      "IOException must be caught or declared in the method's throws clause."
+    ],
+    [
+      "exceptions",
+      "Which interface must a resource implement to be used in try-with-resources?",
+      "Serializable",
+      "Cloneable",
+      "AutoCloseable",
+      "Comparable",
+      "AutoCloseable",
+      "try-with-resources automatically invokes close() on any AutoCloseable object."
+    ],
+    [
+      "collections",
+      "What is the time complexity of HashMap.get() in the average case?",
+      "O(1)",
+      "O(log n)",
+      "O(n)",
+      "O(n log n)",
+      "O(1)",
+      "With a good hash function, bucket lookup is O(1) average time."
+    ],
+    [
+      "collections",
+      "In Java 8+, a HashMap bucket converts from a LinkedList to a Red-Black Tree when bucket size reaches:",
+      "4",
+      "8",
+      "16",
+      "32",
+      "8",
+      "TREEIFY_THRESHOLD is 8 (when table capacity is at least 64)."
+    ],
+    [
+      "collections",
+      "Which collection guarantees no duplicates AND maintains insertion order?",
+      "HashSet",
+      "TreeSet",
+      "LinkedHashSet",
+      "PriorityQueue",
+      "LinkedHashSet",
+      "LinkedHashSet combines a hash table with a doubly-linked list."
+    ],
+    [
+      "streams",
+      "Which Stream operation is terminal (triggers pipeline execution)?",
+      "filter()",
+      "map()",
+      "sorted()",
+      "collect()",
+      "collect()",
+      "Intermediate operations are lazy; terminal operations like collect() trigger execution."
+    ],
+    [
+      "streams",
+      "Which functional interface accepts one input and returns a boolean?",
+      "Function<T,R>",
+      "Consumer<T>",
+      "Supplier<T>",
+      "Predicate<T>",
+      "Predicate<T>",
+      "Predicate<T> defines boolean test(T t)."
+    ],
+    [
+      "threads",
+      "Which keyword guarantees visibility of variable changes across threads without locking?",
+      "transient",
+      "volatile",
+      "native",
+      "strictfp",
+      "volatile",
+      "'volatile' ensures reads and writes go directly to main memory."
+    ],
+    [
+      "threads",
+      "Which interface can return a computed result and throw a checked exception?",
+      "Runnable",
+      "Callable<V>",
+      "Comparator<T>",
+      "Iterable<T>",
+      "Callable<V>",
+      "Callable.call() returns V and can throw Exception."
+    ],
+    [
+      "jvm",
+      "Where are Java objects and arrays allocated at runtime?",
+      "Stack Memory",
+      "Heap Memory",
+      "Program Counter Register",
+      "Native Method Stack",
+      "Heap Memory",
+      "All object instances live on the shared Heap; local primitives & references live on thread Stacks."
+    ],
+    [
+      "jvm",
+      "Which Spring Boot annotation combines @Configuration, @EnableAutoConfiguration, and @ComponentScan?",
+      "@RestController",
+      "@SpringBootApplication",
+      "@Service",
+      "@Autowired",
+      "@SpringBootApplication",
+      "@SpringBootApplication bootstraps the entire Spring Boot context."
+    ],
+    [
+      "basics",
+      "Which wrapper class corresponds to the primitive type 'char'?",
+      "Char",
+      "Character",
+      "String",
+      "Byte",
+      "Character",
+      "Java uses java.lang.Character for char and java.lang.Integer for int."
+    ],
+    [
+      "basics",
+      "What is the size of a 'boolean' variable in Java?",
+      "1 bit (JVM dependent)",
+      "8 bytes",
+      "4 bytes",
+      "2 bytes",
+      "1 bit (JVM dependent)",
+      "Logically 1 bit, though JVM implementations often allocate 1 byte in arrays."
+    ],
+    [
+      "control",
+      "Which loop guarantees execution of the loop body at least once?",
+      "for",
+      "while",
+      "do-while",
+      "for-each",
+      "do-while",
+      "do-while evaluates its boolean condition at the bottom of the loop."
+    ],
+    [
+      "arrays",
+      "What exception is thrown when accessing array index -1?",
+      "NullPointerException",
+      "ArrayIndexOutOfBoundsException",
+      "IllegalArgumentException",
+      "ClassCastException",
+      "ArrayIndexOutOfBoundsException",
+      "Valid array indices range from 0 to array.length - 1."
+    ],
+    [
+      "arrays",
+      "Which method compares the character contents of two Strings?",
+      "==",
+      "equals()",
+      "compare()",
+      "hashCode()",
+      "equals()",
+      "'==' checks reference identity, whereas .equals() checks character sequence equality."
+    ],
+    [
+      "oop",
+      "Which keyword refers to the current object instance inside a constructor or method?",
+      "super",
+      "this",
+      "self",
+      "static",
+      "this",
+      "'this' references the current object instance."
+    ],
+    [
+      "oop",
+      "Can a constructor in Java be declared 'final'?",
+      "Yes",
+      "No (compile-time error)",
+      "Only in abstract classes",
+      "Only if private",
+      "No (compile-time error)",
+      "Constructors are never inherited, so modifiers like final, static, or abstract are illegal."
+    ],
+    [
+      "abstraction",
+      "What is the default access modifier for methods declared in an interface?",
+      "private",
+      "protected",
+      "package-private",
+      "public",
+      "public",
+      "Abstract methods in interfaces are implicitly public and abstract."
+    ],
+    [
+      "exceptions",
+      "Which block ALWAYS executes regardless of whether an exception was thrown or caught?",
+      "catch",
+      "throws",
+      "finally",
+      "assert",
+      "finally",
+      "The finally block executes for cleanup (unless System.exit() or JVM crash occurs)."
+    ],
+    [
+      "exceptions",
+      "Which class is the superclass of all Errors and Exceptions in Java?",
+      "Exception",
+      "RuntimeException",
+      "Throwable",
+      "Object",
+      "Throwable",
+      "java.lang.Throwable is the root of Java's exception hierarchy."
+    ],
+    [
+      "collections",
+      "Which List implementation provides O(1) random positional access by index?",
+      "LinkedList",
+      "ArrayList",
+      "HashSet",
+      "TreeSet",
+      "ArrayList",
+      "ArrayList is backed by a contiguous Object[] array."
+    ],
+    [
+      "collections",
+      "Which Map implementation keeps keys sorted in natural ascending order?",
+      "HashMap",
+      "LinkedHashMap",
+      "TreeMap",
+      "WeakHashMap",
+      "TreeMap",
+      "TreeMap is implemented as a Red-Black Tree sorted by key."
+    ],
+    [
+      "streams",
+      "Which class avoids NullPointerException by explicitly modeling presence or absence of a value?",
+      "Stream<T>",
+      "Optional<T>",
+      "Supplier<T>",
+      "Future<T>",
+      "Optional<T>",
+      "java.util.Optional<T> wraps nullable values cleanly."
+    ],
+    [
+      "streams",
+      "Which collector converts a Stream into a comma-separated String?",
+      "Collectors.toList()",
+      "Collectors.joining(\", \")",
+      "Collectors.counting()",
+      "Collectors.toSet()",
+      "Collectors.joining(\", \")",
+      "Collectors.joining concatenates CharSequence elements with an optional delimiter."
+    ],
+    [
+      "threads",
+      "Which method causes the currently executing thread to pause for a specified milliseconds?",
+      "wait()",
+      "sleep(ms)",
+      "yield()",
+      "join()",
+      "sleep(ms)",
+      "Thread.sleep(ms) pauses the current thread without releasing held locks."
+    ],
+    [
+      "threads",
+      "Which concurrency utility waits until a set of operations in other threads completes?",
+      "Semaphore",
+      "CountDownLatch",
+      "AtomicLong",
+      "ThreadLocal",
+      "CountDownLatch",
+      "CountDownLatch.await() blocks until countDown() reduces the counter to zero."
+    ],
+    [
+      "jvm",
+      "Which Spring annotation maps HTTP GET requests onto a controller method?",
+      "@PostMapping",
+      "@GetMapping",
+      "@PutMapping",
+      "@RequestBody",
+      "@GetMapping",
+      "@GetMapping is a shortcut for @RequestMapping(method = RequestMethod.GET)."
+    ],
+    [
+      "jvm",
+      "Which Spring Data JPA interface provides built-in CRUD and pagination methods?",
+      "CrudDriver",
+      "JpaRepository<T, ID>",
+      "EntityManagerFactory",
+      "JdbcTemplate",
+      "JpaRepository<T, ID>",
+      "Extending JpaRepository automatically generates CRUD, sorting, and paging queries."
+    ]
+  ],
+  "blanks": [
+    [
+      "basics",
+      "Declare a constant integer in Java:",
+      "______ int MAX_LIMIT = 100;",
+      "final",
+      "The 'final' keyword prevents reassignment."
+    ],
+    [
+      "basics",
+      "Read integer input using Scanner:",
+      "int num = scanner.______();",
+      "nextInt",
+      "Scanner.nextInt() parses the next token as an int."
+    ],
+    [
+      "control",
+      "Exit the innermost loop immediately:",
+      "if (x == 0) ______;",
+      "break",
+      "'break' terminates loop execution immediately."
+    ],
+    [
+      "control",
+      "Skip the rest of the current loop iteration:",
+      "if (x % 2 == 0) ______;",
+      "continue",
+      "'continue' jumps to the next iteration."
+    ],
+    [
+      "arrays",
+      "Get the number of elements in an array 'arr':",
+      "int size = arr.______;",
+      "length",
+      "Arrays use the .length property (without parentheses)."
+    ],
+    [
+      "arrays",
+      "Get the number of characters in a String 'str':",
+      "int len = str.______();",
+      "length",
+      "Strings use the .length() method."
+    ],
+    [
+      "oop",
+      "Call the parent class constructor from a child constructor:",
+      "public Child() { ______(); }",
+      "super",
+      "super() invokes the superclass constructor."
+    ],
+    [
+      "oop",
+      "Inherit from a superclass in Java:",
+      "class Car ______ Vehicle {}",
+      "extends",
+      "Classes use 'extends' for inheritance."
+    ],
+    [
+      "abstraction",
+      "Implement an interface in a Java class:",
+      "class ServiceImpl ______ Service {}",
+      "implements",
+      "Classes use 'implements' for interfaces."
+    ],
+    [
+      "abstraction",
+      "Declare a method with a body inside an interface:",
+      "public ______ void log() { System.out.println(\"Log\"); }",
+      "default",
+      "Interface methods with implementations require 'default' or 'static'."
+    ],
+    [
+      "exceptions",
+      "Manually throw a new exception object:",
+      "______ new IllegalArgumentException(\"Invalid\");",
+      "throw",
+      "'throw' triggers an exception instance; 'throws' is in method signatures."
+    ],
+    [
+      "exceptions",
+      "Declare that a method may propagate a checked exception:",
+      "public void readFile() ______ IOException {}",
+      "throws",
+      "'throws' declares exceptions in the method signature."
+    ],
+    [
+      "collections",
+      "Create a thread-safe Map implementation from java.util.concurrent:",
+      "Map<String, String> map = new ______<>();",
+      "ConcurrentHashMap",
+      "ConcurrentHashMap provides lock-striping/CAS concurrency."
+    ],
+    [
+      "collections",
+      "Sort a List of Comparables in ascending order:",
+      "______.sort(myList);",
+      "Collections",
+      "Collections.sort() sorts a List in-place."
+    ],
+    [
+      "streams",
+      "Convert a List into a Stream:",
+      "list.______.filter(x -> x > 0).toList();",
+      "stream()",
+      "Collection.stream() creates a sequential Stream."
+    ],
+    [
+      "streams",
+      "Safely unwrap an Optional or provide a fallback value:",
+      "String val = opt.______(\"N/A\");",
+      "orElse",
+      "orElse() returns the value if present, otherwise the fallback."
+    ],
+    [
+      "threads",
+      "Start a new Thread so run() executes concurrently:",
+      "Thread t = new Thread(task);\nt.______();",
+      "start",
+      "t.start() allocates a new OS/JVM thread and invokes run()."
+    ],
+    [
+      "threads",
+      "Ensure only one thread executes a block at a time:",
+      "______ (lockObj) { count++; }",
+      "synchronized",
+      "'synchronized' acquires the intrinsic monitor lock."
+    ],
+    [
+      "jvm",
+      "Inject a Spring bean automatically by type:",
+      "______\nprivate UserRepository userRepository;",
+      "@Autowired",
+      "@Autowired performs Spring dependency injection."
+    ],
+    [
+      "jvm",
+      "Expose a Spring class as a RESTful web controller:",
+      "______\n@RequestMapping(\"/api\")\npublic class ApiController {}",
+      "@RestController",
+      "@RestController combines @Controller and @ResponseBody."
+    ],
+    [
+      "basics",
+      "Convert a String \"42\" into a primitive int:",
+      "int val = Integer.______(\"42\");",
+      "parseInt",
+      "Integer.parseInt(String) returns a primitive int."
+    ],
+    [
+      "basics",
+      "Cast a double 'd' explicitly to an int:",
+      "int x = (______) d;",
+      "int",
+      "Narrowing conversions require an explicit (int) cast."
+    ],
+    [
+      "control",
+      "Define the fallback branch inside a switch statement:",
+      "switch (day) { case 1: break; ______: break; }",
+      "default",
+      "'default' executes when no case label matches."
+    ],
+    [
+      "control",
+      "Check if 'obj' is an instance of String:",
+      "if (obj ______ String) {}",
+      "instanceof",
+      "'instanceof' tests runtime type compatibility."
+    ],
+    [
+      "arrays",
+      "Sort a primitive int array 'arr' in ascending order:",
+      "______.sort(arr);",
+      "Arrays",
+      "java.util.Arrays.sort() sorts arrays in place."
+    ],
+    [
+      "arrays",
+      "Convert all characters in String 's' to lowercase:",
+      "String low = s.______();",
+      "toLowerCase",
+      "String.toLowerCase() returns a new lowercase String."
+    ],
+    [
+      "oop",
+      "Prevent a method from being overridden in subclasses:",
+      "public ______ void lockRule() {}",
+      "final",
+      "A 'final' method cannot be overridden by subclasses."
+    ],
+    [
+      "oop",
+      "Create a class-level variable shared by all instances:",
+      "private ______ int instanceCount = 0;",
+      "static",
+      "'static' binds the field to the class rather than any object."
+    ],
+    [
+      "abstraction",
+      "Prevent a class from being instantiated directly:",
+      "public ______ class Shape { abstract double area(); }",
+      "abstract",
+      "Abstract classes serve as incomplete base blueprints."
+    ],
+    [
+      "abstraction",
+      "Package declaration at the top of a Java source file:",
+      "______ com.codequest.model;",
+      "package",
+      "The 'package' statement declares the namespace of the class."
+    ],
+    [
+      "exceptions",
+      "Catch block parameter for handling multiple exception types:",
+      "catch (IOException ______ SQLException e) {}",
+      "|",
+      "Single pipe '|' separates exception types in multi-catch."
+    ],
+    [
+      "exceptions",
+      "Print the full method call trace of an exception 'e':",
+      "e.______();",
+      "printStackTrace",
+      "printStackTrace() outputs the exception class, message, and stack frames."
+    ],
+    [
+      "collections",
+      "Create an immutable List of 3 integers in Java 9+:",
+      "List<Integer> nums = List.______(1, 2, 3);",
+      "of",
+      "List.of(...) creates an unmodifiable list."
+    ],
+    [
+      "collections",
+      "Check whether a HashMap 'map' contains a specific key:",
+      "boolean exists = map.______(\"id\");",
+      "containsKey",
+      "map.containsKey(key) checks key existence in O(1) average time."
+    ],
+    [
+      "streams",
+      "Keep only elements matching a condition in a Stream:",
+      "stream.______(n -> n > 10)",
+      "filter",
+      "filter(Predicate) retains elements matching the predicate."
+    ],
+    [
+      "streams",
+      "Remove duplicate elements inside a Stream pipeline:",
+      "stream.______().toList();",
+      "distinct",
+      "distinct() filters unique elements based on equals()."
+    ],
+    [
+      "threads",
+      "Wait for thread 't' to finish execution before continuing:",
+      "t.______();",
+      "join",
+      "t.join() blocks the calling thread until 't' terminates."
+    ],
+    [
+      "threads",
+      "Create a thread-safe integer counter without locks:",
+      "AtomicInteger counter = new ______(0);",
+      "AtomicInteger",
+      "AtomicInteger uses hardware CAS (Compare-And-Swap) operations."
+    ],
+    [
+      "jvm",
+      "Extract a URL path variable in a Spring REST endpoint:",
+      "@GetMapping(\"/users/{id}\")\npublic User get(@______ Long id) {}",
+      "PathVariable",
+      "@PathVariable binds {id} from the URI template."
+    ],
+    [
+      "jvm",
+      "Bind incoming JSON request body to a Java object in Spring:",
+      "@PostMapping(\"/users\")\npublic User save(@______ User user) {}",
+      "RequestBody",
+      "@RequestBody deserializes JSON payload into the Java parameter."
+    ]
+  ],
+  "codePractice": [
+    [
+      "basics",
+      "Write the return statement to check if integer 'n' is even:",
+      "public boolean isEven(int n) {\n    // Write single return statement\n}",
+      "return n % 2 == 0;",
+      "Modulo 2 equals 0 for all even numbers."
+    ],
+    [
+      "control",
+      "Write the return statement for factorial of n using ternary recursion:",
+      "public int fact(int n) {\n    // Return 1 if n <= 1 else n * fact(n - 1)\n}",
+      "return (n <= 1) ? 1 : n * fact(n - 1);",
+      "Base case n <= 1 returns 1; recursive case multiplies n * fact(n - 1)."
+    ],
+    [
+      "arrays",
+      "Reverse a String 's' using StringBuilder in one return line:",
+      "public String reverse(String s) {\n    // Use StringBuilder\n}",
+      "return new StringBuilder(s).reverse().toString();",
+      "StringBuilder.reverse().toString() reverses a String in O(n)."
+    ],
+    [
+      "oop",
+      "Override equals or compare two Strings safely without NullPointerException:",
+      "public boolean isAdmin(String role) {\n    // Compare \"ADMIN\" with role safely\n}",
+      "return \"ADMIN\".equals(role);",
+      "Calling .equals() on the non-null constant prevents NullPointerException."
+    ],
+    [
+      "abstraction",
+      "Write a lambda expression implementing Comparator<String> by string length:",
+      "Comparator<String> byLen = // write lambda",
+      "(a, b) -> Integer.compare(a.length(), b.length());",
+      "Comparing lengths with Integer.compare avoids integer overflow."
+    ],
+    [
+      "exceptions",
+      "Parse String 's' to int inside try, returning 0 on NumberFormatException:",
+      "public int safeParse(String s) {\n    try { return Integer.parseInt(s); } catch (NumberFormatException e) { /* return 0 */ }\n}",
+      "return 0;",
+      "Returning 0 provides a safe fallback on invalid numeric input."
+    ],
+    [
+      "collections",
+      "Increment frequency count of 'key' in Map<String, Integer> map:",
+      "public void countWord(Map<String, Integer> map, String key) {\n    // Use map.put and getOrDefault\n}",
+      "map.put(key, map.getOrDefault(key, 0) + 1);",
+      "getOrDefault(key, 0) + 1 cleanly initializes or increments counts."
+    ],
+    [
+      "streams",
+      "Return a List of uppercase strings from List<String> list using Streams:",
+      "public List<String> toUpper(List<String> list) {\n    // Use stream().map(...).toList()\n}",
+      "return list.stream().map(String::toUpperCase).toList();",
+      "map(String::toUpperCase) transforms every element."
+    ],
+    [
+      "threads",
+      "Create an ExecutorService with a fixed pool of 4 threads:",
+      "ExecutorService pool = // use Executors",
+      "Executors.newFixedThreadPool(4);",
+      "Executors.newFixedThreadPool(4) creates a bounded 4-thread pool."
+    ],
+    [
+      "jvm",
+      "Define an immutable Java 17 Record named UserDTO with String name and int age:",
+      "// Write record declaration",
+      "public record UserDTO(String name, int age) {}",
+      "Records provide concise immutable data carriers."
+    ],
+    [
+      "basics",
+      "Return the larger of two integers a and b using Math.max:",
+      "public int maxOf(int a, int b) {\n    // Use Math.max\n}",
+      "return Math.max(a, b);",
+      "Math.max(a, b) returns the greater of two int values."
+    ],
+    [
+      "control",
+      "Write a single-line return checking if year is a leap year:",
+      "public boolean isLeap(int y) {\n    // Divisible by 400 OR (divisible by 4 and not 100)\n}",
+      "return (y % 400 == 0) || (y % 4 == 0 && y % 100 != 0);",
+      "Standard Gregorian leap year condition."
+    ],
+    [
+      "arrays",
+      "Return true if String s is a palindrome using StringBuilder:",
+      "public boolean isPalindrome(String s) {\n    // Compare s with its reverse\n}",
+      "return s.equals(new StringBuilder(s).reverse().toString());",
+      "Compares original string with reversed StringBuilder output."
+    ],
+    [
+      "oop",
+      "Call superclass method display() from an overridden subclass method:",
+      "public void display() {\n    // Call parent display()\n}",
+      "super.display();",
+      "super.display() invokes the superclass implementation."
+    ],
+    [
+      "abstraction",
+      "Write a Predicate<String> checking if a string is non-empty:",
+      "Predicate<String> notEmpty = // write lambda or method ref",
+      "s -> !s.isEmpty();",
+      "Returns true when string length > 0."
+    ],
+    [
+      "exceptions",
+      "Throw IllegalArgumentException if age < 0:",
+      "public void setAge(int age) {\n    if (age < 0) /* throw exception */\n}",
+      "throw new IllegalArgumentException(\"Age cannot be negative\");",
+      "Validates method preconditions using IllegalArgumentException."
+    ],
+    [
+      "collections",
+      "Remove all null elements from List<String> list in one line:",
+      "public void clean(List<String> list) {\n    // Use removeIf\n}",
+      "list.removeIf(Objects::isNull);",
+      "Collection.removeIf removes every element matching the predicate."
+    ],
+    [
+      "streams",
+      "Count how many strings in list start with \"J\":",
+      "public long countJ(List<String> list) {\n    // Use stream().filter(...).count()\n}",
+      "return list.stream().filter(s -> s.startsWith(\"J\")).count();",
+      "Filters strings starting with \"J\" and counts matches."
+    ],
+    [
+      "threads",
+      "Submit a Runnable task to ExecutorService pool:",
+      "public void runAsync(ExecutorService pool, Runnable task) {\n    // Submit task to pool\n}",
+      "pool.submit(task);",
+      "pool.submit(task) schedules the task for asynchronous execution."
+    ],
+    [
+      "jvm",
+      "Annotate a Spring service class so Spring registers it as a bean:",
+      "// Add annotation above class\npublic class CourseService {}",
+      "@Service",
+      "@Service marks business-layer components for Spring component scanning."
+    ]
+  ],
+  "interviewQuestions": [
+    [
+      "basics",
+      "FRESHER",
+      "Explain the difference between JDK, JRE, and JVM.",
+      "JVM (Java Virtual Machine) executes compiled bytecode (.class) and provides platform independence. JRE (Java Runtime Environment) = JVM + core standard libraries required to run Java apps. JDK (Java Development Kit) = JRE + compiler (javac), debugger, and development tools.",
+      "Bytecode | JVM executes | JRE runs | JDK develops"
+    ],
+    [
+      "basics",
+      "FRESHER",
+      "Why is Java not 100% object-oriented?",
+      "Java supports 8 primitive data types (byte, short, int, long, float, double, boolean, char) that are not objects and do not inherit from java.lang.Object, for performance and memory efficiency.",
+      "8 primitives | Not objects | Performance optimization"
+    ],
+    [
+      "control",
+      "FRESHER",
+      "What is the difference between break and continue statements?",
+      "'break' immediately exits the enclosing loop or switch statement. 'continue' skips the remaining statements in the current loop iteration and proceeds directly to the next iteration.",
+      "break exits loop | continue skips iteration"
+    ],
+    [
+      "arrays",
+      "FRESHER",
+      "Compare String, StringBuilder, and StringBuffer.",
+      "String is immutable and stored in the String Pool (thread-safe). StringBuilder is mutable and non-synchronized (fastest for single-threaded string manipulation). StringBuffer is mutable and synchronized (thread-safe but slightly slower).",
+      "Immutability | String Pool | Synchronization | Performance"
+    ],
+    [
+      "arrays",
+      "INTERMEDIATE",
+      "How does the String Constant Pool save memory in Java?",
+      "When a String literal is created, the JVM checks the String Pool in the Heap. If an identical String already exists, it returns the existing reference instead of allocating duplicate memory.",
+      "Heap area | Literal deduplication | intern() method"
+    ],
+    [
+      "oop",
+      "FRESHER",
+      "Difference between Method Overloading and Method Overriding?",
+      "Overloading occurs within the same class with the same method name but different parameter lists (compile-time polymorphism). Overriding occurs in a subclass with the exact same method signature to change behavior (runtime polymorphism).",
+      "Compile-time vs Runtime | Signature rules | Dynamic dispatch"
+    ],
+    [
+      "oop",
+      "INTERMEDIATE",
+      "Can we override static or private methods in Java?",
+      "No. Private methods are not visible to subclasses. Static methods belong to the class rather than an instance; defining a static method with the same signature in a subclass is called Method Hiding, not overriding.",
+      "Method hiding | Class-level binding | No dynamic dispatch"
+    ],
+    [
+      "abstraction",
+      "INTERMEDIATE",
+      "Abstract Class vs Interface in Java 8+ \u2014 when do you choose which?",
+      "Use an Abstract Class when subclasses share state (non-final instance fields), constructors, or tight 'is-a' hierarchy. Use an Interface to define contracts/capabilities across unrelated classes, supporting multiple inheritance and default/static methods.",
+      "Constructors & state | Multiple inheritance | Contract vs Base implementation"
+    ],
+    [
+      "abstraction",
+      "INTERMEDIATE",
+      "What is a Functional Interface and name 4 built-in ones?",
+      "A Functional Interface has exactly one abstract method (SAM) and can be implemented via a lambda expression. Built-in examples in java.util.function: Predicate<T>, Function<T,R>, Consumer<T>, and Supplier<T>.",
+      "Single Abstract Method | @FunctionalInterface | Predicate, Function, Consumer, Supplier"
+    ],
+    [
+      "exceptions",
+      "FRESHER",
+      "Checked vs Unchecked Exceptions in Java?",
+      "Checked exceptions (subclasses of Exception excluding RuntimeException, e.g., IOException, SQLException) are verified at compile time and must be handled or declared. Unchecked exceptions (subclasses of RuntimeException, e.g., NullPointerException) occur at runtime due to programming errors.",
+      "Compile-time enforcement | RuntimeException hierarchy | Recovery vs Bug"
+    ],
+    [
+      "exceptions",
+      "INTERMEDIATE",
+      "How does try-with-resources work internally?",
+      "Any resource implementing AutoCloseable declared in try(...) is automatically closed in reverse declaration order inside a compiler-generated finally block, even if an exception is thrown.",
+      "AutoCloseable | Suppressed exceptions | Eliminates resource leaks"
+    ],
+    [
+      "collections",
+      "INTERMEDIATE",
+      "Explain the internal working of HashMap in Java 8+.",
+      "HashMap computes key.hashCode(), applies a spread hash, and finds bucket index via (n-1) & hash. Collisions are stored as LinkedList nodes; if a bucket reaches 8 nodes (and capacity >= 64), it treeifies into a balanced Red-Black Tree for O(log n) worst-case lookup.",
+      "hashCode() & equals() | Bucket index | Load factor 0.75 | Red-Black Tree treeification"
+    ],
+    [
+      "collections",
+      "INTERMEDIATE",
+      "Comparable vs Comparator \u2014 what is the difference?",
+      "Comparable (java.lang) defines natural ordering inside the class itself via compareTo(T o). Comparator (java.util) defines external, custom sorting strategies via compare(T o1, T o2) without modifying the target class.",
+      "Natural vs Custom order | compareTo vs compare | Multiple sort strategies"
+    ],
+    [
+      "collections",
+      "ADVANCED",
+      "What is the contract between hashCode() and equals()?",
+      "If a.equals(b) is true, a.hashCode() MUST equal b.hashCode(). If two objects have the same hashCode, they are not necessarily equal (hash collision). Violating this contract breaks HashMap and HashSet lookups.",
+      "Equal objects -> equal hashes | Collision allowed | HashMap key integrity"
+    ],
+    [
+      "streams",
+      "INTERMEDIATE",
+      "Intermediate vs Terminal operations in Java Streams?",
+      "Intermediate operations (filter, map, sorted, distinct) are lazy and return a new Stream without processing data. Terminal operations (collect, forEach, reduce, count) trigger pipeline execution and produce a final result or side effect.",
+      "Lazy evaluation | Pipeline execution | Stream single-use"
+    ],
+    [
+      "streams",
+      "ADVANCED",
+      "Difference between map() and flatMap() in Streams?",
+      "map() applies a 1-to-1 transformation, wrapping each element into another object (e.g., Stream<List<T>>). flatMap() applies a 1-to-many transformation and flattens nested streams into a single continuous Stream<T>.",
+      "1-to-1 vs 1-to-Many | Flattening nested structures"
+    ],
+    [
+      "threads",
+      "INTERMEDIATE",
+      "Difference between synchronized and volatile in Java?",
+      "volatile guarantees visibility of variable updates across threads directly in main memory, without locking (not atomic for compound actions like count++). synchronized guarantees both mutual exclusion (atomicity) and visibility via monitor locks.",
+      "Visibility vs Atomicity | Monitor lock | Happens-before guarantee"
+    ],
+    [
+      "threads",
+      "ADVANCED",
+      "Why prefer ExecutorService over manually creating new Thread()?",
+      "Creating OS threads is expensive. ExecutorService manages a reusable thread pool, bounds concurrency, queues tasks, and returns Future/CompletableFuture handles for lifecycle and error management.",
+      "Thread pooling | Resource bounding | Task queue | Future"
+    ],
+    [
+      "jvm",
+      "ADVANCED",
+      "Explain Heap vs Stack memory and Garbage Collection basics.",
+      "Each thread has its own Stack storing primitive local variables and object references (LIFO, fast). All threads share the Heap where object instances live. Garbage Collection (G1GC/ZGC) reclaims unreachable Heap objects using generational mark-and-sweep.",
+      "Thread-local Stack | Shared Heap | Reachability | G1GC"
+    ],
+    [
+      "jvm",
+      "INTERMEDIATE",
+      "What is Inversion of Control (IoC) and Dependency Injection (DI) in Spring Boot?",
+      "IoC transfers object creation and lifecycle control from application code to the Spring IoC Container. DI is the pattern where Spring injects required bean dependencies (preferably via constructor injection) into dependent classes.",
+      "Spring IoC Container | Constructor Injection | Loose coupling & testability"
+    ],
+    [
+      "basics",
+      "FRESHER",
+      "What is autoboxing and unboxing in Java?",
+      "Autoboxing is the automatic conversion performed by the Java compiler between primitive types and their corresponding wrapper classes (e.g., int to Integer). Unboxing is the reverse conversion (Integer to int). Overusing autoboxing inside tight loops can create unnecessary heap objects.",
+      "Primitive <-> Wrapper | Compiler feature | Performance impact in loops"
+    ],
+    [
+      "control",
+      "FRESHER",
+      "How does Java's enhanced for-each loop work under the hood?",
+      "For arrays, the compiler translates for-each into a standard indexed for-loop. For Collections, it uses the collection's Iterator (hasNext() and next()). Modifying the collection structurally during iteration throws ConcurrentModificationException.",
+      "Syntactic sugar | Iterator | Fail-fast ConcurrentModificationException"
+    ],
+    [
+      "arrays",
+      "INTERMEDIATE",
+      "Why is char[] often preferred over String for storing passwords in Java?",
+      "Strings are immutable and remain in the String Pool in heap memory until Garbage Collection runs, making them visible in memory dumps. A char[] can be explicitly overwritten with zeros (Arrays.fill(pwd, '0')) immediately after authentication.",
+      "Heap retention | Memory dump security | Explicit zeroing"
+    ],
+    [
+      "oop",
+      "INTERMEDIATE",
+      "What is Encapsulation and how do you achieve it in Java?",
+      "Encapsulation bundles data (fields) and behavior (methods) into a single unit while restricting direct external access. It is achieved by declaring fields 'private' and exposing controlled access via public getters/setters with validation.",
+      "Data hiding | private fields | Controlled getters/setters"
+    ],
+    [
+      "abstraction",
+      "ADVANCED",
+      "Why were default methods added to interfaces in Java 8?",
+      "Default methods allowed library designers to add new methods (like stream() and forEach() on Collection) to existing interfaces without breaking backward compatibility for millions of existing implementing classes.",
+      "Backward compatibility | Interface evolution | Diamond problem rules"
+    ],
+    [
+      "exceptions",
+      "INTERMEDIATE",
+      "Difference between throw and throws, and final vs finally vs finalize?",
+      "'throw' explicitly throws an exception instance inside code; 'throws' declares exceptions in a method signature. 'final' is a modifier (constant/no-override/no-inheritance); 'finally' is a cleanup block after try-catch; 'finalize()' was a deprecated Object cleanup method before GC.",
+      "throw vs throws | Modifier vs Cleanup block | Deprecated finalize"
+    ],
+    [
+      "collections",
+      "ADVANCED",
+      "ArrayList vs LinkedList \u2014 compare memory and time complexity.",
+      "ArrayList uses a dynamic array: O(1) random access via get(i), low memory overhead, and O(1) amortized append, but O(n) middle insertions. LinkedList uses doubly-linked nodes: O(n) random access, higher per-node pointer memory overhead, and O(1) insertion/deletion if iterator is already positioned.",
+      "Contiguous array vs Nodes | O(1) vs O(n) get() | CPU cache locality"
+    ],
+    [
+      "streams",
+      "INTERMEDIATE",
+      "What are Method References in Java 8 and what are the 4 types?",
+      "Method references (::) are compact lambdas calling an existing method. The 4 types are: 1) Static method (Integer::parseInt), 2) Instance method of a specific object (System.out::println), 3) Instance method of an arbitrary object of a type (String::toLowerCase), and 4) Constructor reference (ArrayList::new).",
+      "Shorthand lambda | 4 types | Double colon :: operator"
+    ],
+    [
+      "threads",
+      "ADVANCED",
+      "What is a Deadlock in Java and how can you prevent it?",
+      "A deadlock occurs when two or more threads wait indefinitely for locks held by each other in a circular dependency. Prevention strategies include acquiring locks in a consistent global order, using tryLock() with timeouts (ReentrantLock), and minimizing lock scope.",
+      "Circular wait | Lock ordering | ReentrantLock.tryLock()"
+    ],
+    [
+      "jvm",
+      "ADVANCED",
+      "How does Spring Boot Auto-Configuration work?",
+      "Spring Boot scans classpath dependencies using @EnableAutoConfiguration and conditional annotations (@ConditionalOnClass, @ConditionalOnMissingBean) listed in META-INF/spring/org.springframework.boot.autoconfigure.AutoConfiguration.imports to automatically configure beans like DataSource, DispatcherServlet, and Jackson.",
+      "@EnableAutoConfiguration | @ConditionalOnClass | Opinionated defaults"
+    ]
+  ]
+}

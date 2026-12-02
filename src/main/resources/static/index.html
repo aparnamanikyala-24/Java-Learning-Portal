@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CodeQuest | Interactive Java & Interview Mastery</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- AUTH VIEW -->
+    <div id="auth-section" class="auth-container">
+        <div class="auth-card">
+            <div class="logo-badge">JAVA EDITION</div>
+            <h1>CodeQuest</h1>
+            <p class="subtitle">Master Java from Basic to Advanced with 100+ Puzzles, MCQs, Fill-in-the-Blanks, Coding & Interview Prep</p>
+            
+            <div class="auth-tabs">
+                <button id="tab-login" class="active" onclick="switchAuthMode('login')">Old User (Login)</button>
+                <button id="tab-signup" onclick="switchAuthMode('signup')">New User (Sign Up)</button>
+            </div>
+
+            <form id="auth-form" onsubmit="handleAuth(event)">
+                <div id="name-field" class="form-group hidden">
+                    <label>Full Name</label>
+                    <input type="text" id="fullName" placeholder="Enter your full name">
+                </div>
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" id="email" required placeholder="you@example.com">
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" id="password" required placeholder="••••••••">
+                </div>
+                <p id="auth-error" class="error-text"></p>
+                <button type="submit" class="btn-primary" id="auth-submit-btn">Login to CodeQuest</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- MAIN DASHBOARD VIEW -->
+    <div id="dashboard-section" class="hidden">
+        <header class="navbar">
+            <div class="brand">CodeQuest <span>Java Mastery</span></div>
+            <div class="user-info">
+                <span id="user-greeting">Welcome!</span>
+                <span class="xp-badge" id="user-xp">0 XP</span>
+                <button class="btn-outline" onclick="logout()">Logout</button>
+            </div>
+        </header>
+
+        <main class="container">
+            <!-- STATS BANNER -->
+            <div class="stats-bar" id="stats-bar">
+                <div class="stat-pill"><strong>10</strong> Java Topic Sections</div>
+                <div class="stat-pill"><strong>100</strong> Logic & Output Puzzles</div>
+                <div class="stat-pill"><strong>40</strong> MCQs & <strong>40</strong> Fill-in-the-Blanks</div>
+                <div class="stat-pill"><strong>20</strong> Code Challenges & <strong>30</strong> Interview Q&As</div>
+            </div>
+
+            <!-- LEVEL FILTER -->
+            <section class="level-bar">
+                <h2>1. Filter by Java Proficiency Level</h2>
+                <div class="level-buttons">
+                    <button class="level-btn active" onclick="loadTopics('ALL', this)">All Levels (10)</button>
+                    <button class="level-btn" onclick="loadTopics('BASIC', this)">Basic (3)</button>
+                    <button class="level-btn" onclick="loadTopics('INTERMEDIATE', this)">Intermediate (4)</button>
+                    <button class="level-btn" onclick="loadTopics('ADVANCED', this)">Advanced (3)</button>
+                </div>
+            </section>
+
+            <!-- TOPIC SECTIONS -->
+            <section>
+                <h2>2. Select a Topic Section</h2>
+                <div id="topics-grid" class="topics-grid"></div>
+            </section>
+
+            <!-- LEARNING & INTERVIEW WORKSPACE -->
+            <section id="workspace" class="workspace hidden">
+                <div class="workspace-header">
+                    <div>
+                        <span id="selected-topic-level" class="badge">BASIC</span>
+                        <h2 id="selected-topic-title" style="margin:6px 0 0;">Topic Title</h2>
+                    </div>
+                </div>
+
+                <!-- 5 SEPARATE PRACTICE MODES -->
+                <div class="mode-tabs">
+                    <button class="mode-btn active" id="btn-PUZZLE" onclick="selectMode('PUZZLE', this)">Puzzles <span class="cnt" id="cnt-PUZZLE">0</span></button>
+                    <button class="mode-btn" id="btn-MCQ" onclick="selectMode('MCQ', this)">MCQs <span class="cnt" id="cnt-MCQ">0</span></button>
+                    <button class="mode-btn" id="btn-FILL_BLANK" onclick="selectMode('FILL_BLANK', this)">Fill in the Blanks <span class="cnt" id="cnt-FILL_BLANK">0</span></button>
+                    <button class="mode-btn" id="btn-CODE_PRACTICE" onclick="selectMode('CODE_PRACTICE', this)">Practice Code <span class="cnt" id="cnt-CODE_PRACTICE">0</span></button>
+                    <button class="mode-btn interview-tab" id="btn-INTERVIEW" onclick="selectMode('INTERVIEW', this)">Interview Questions <span class="cnt" id="cnt-INTERVIEW">0</span></button>
+                </div>
+
+                <div id="activity-container" class="activity-container"></div>
+            </section>
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
